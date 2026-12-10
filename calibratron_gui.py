@@ -179,10 +179,13 @@ ROLE_LABELS = {
 }
 
 
+APP_VERSION = ""
+
+
 class CalibratronGUI:
     def __init__(self, root: tk.Tk, *, auto_sign_in=True):
         self.root = root
-        root.title("Calibratron")
+        root.title(f"Calibratron {APP_VERSION}" if APP_VERSION else "Calibratron")
         root.geometry("1180x800")
         root.minsize(980, 640)
 

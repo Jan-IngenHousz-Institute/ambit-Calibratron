@@ -1,0 +1,62 @@
+{
+  "branches": ["main"],
+  "tagFormat": "calibratron-v${version}",
+  "plugins": [
+    [
+      "@semantic-release/commit-analyzer",
+      {
+        "preset": "conventionalcommits",
+        "releaseRules": [
+          { "type": "feat", "release": "minor" },
+          { "type": "fix", "release": "patch" },
+          { "type": "perf", "release": "patch" },
+          { "type": "revert", "release": "patch" },
+          { "type": "docs", "release": false },
+          { "type": "style", "release": false },
+          { "type": "chore", "release": false },
+          { "type": "refactor", "release": false },
+          { "type": "test", "release": false },
+          { "type": "build", "release": false },
+          { "type": "ci", "release": false },
+          { "breaking": true, "release": "major" }
+        ]
+      }
+    ],
+    [
+      "@semantic-release/release-notes-generator",
+      {
+        "preset": "conventionalcommits",
+        "presetConfig": {
+          "types": [
+            { "type": "feat", "section": "Features", "hidden": false },
+            { "type": "fix", "section": "Bug fixes", "hidden": false },
+            { "type": "perf", "section": "Performance", "hidden": false },
+            { "type": "revert", "section": "Reverts", "hidden": false },
+            { "type": "docs", "section": "Documentation", "hidden": false },
+            { "type": "style", "section": "Style", "hidden": false },
+            { "type": "chore", "section": "Chores", "hidden": false },
+            { "type": "refactor", "section": "Refactoring", "hidden": false },
+            { "type": "test", "section": "Tests", "hidden": false },
+            { "type": "build", "section": "Build system", "hidden": false },
+            { "type": "ci", "section": "Continuous integration", "hidden": false }
+          ]
+        }
+      }
+    ],
+    [
+      "@semantic-release/github",
+      {
+        "successComment": false,
+        "failComment": false,
+        "releasedLabels": false,
+        "draftRelease": true,
+        "assets": [
+          { "path": "out/calibratron-*.zip" },
+          { "path": "out/SHA256SUMS" }
+        ],
+        "releaseNameTemplate": "Calibratron <%= nextRelease.gitTag %>",
+        "releaseBodyTemplate": "Download the zip for your platform and extract it before launching Calibratron.\n\n<%= nextRelease.notes %>"
+      }
+    ]
+  ]
+}

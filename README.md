@@ -505,13 +505,13 @@ GUI without signing in, loads the bundled CA roots, and exercises the bundled
 esptool without touching a serial port. PR and manual runs leave the ZIPs as
 Actions artifacts.
 
-After all three builds pass on `main`, the same run's ZIPs and `SHA256SUMS` are
-uploaded to a draft release and then published. Tags are `calibratron-vX.Y.Z`
-and the patch number increments automatically; re-running an already published
-commit does not create another release. Publication uses the built-in
-`GITHUB_TOKEN`: no extra secret and no hand-made tag. The workflow builds the
-merged `main` commit, so merge commits, squash merges and direct pushes all
-release the same way.
+Use a Conventional Commit PR title and squash-merge with that title as the
+commit subject. On `main`, semantic-release uses those subjects to choose the
+next `calibratron-vX.Y.Z` tag. Breaking changes bump the major version, `feat`
+bumps the minor version, and `fix`, `perf` and `revert` bump the patch version.
+Every push builds all three bundles. A release attaches those ZIPs and
+`SHA256SUMS` after all three builds pass. If a release was tagged but left
+unfinished, re-run all jobs to rebuild and finish that version.
 
 Local rehearsal of what CI does:
 

@@ -1,0 +1,12 @@
+{
+  "name": "calibratron-release-tools",
+  "private": true,
+  "description": "semantic-release for .github/workflows/gui-release.yml, locked so the job that holds the release token installs exactly these versions",
+  "scripts": {
+    "semantic-release": "semantic-release"
+  },
+  "dependencies": {
+    "conventional-changelog-conventionalcommits": "8.0.0",
+    "semantic-release": "24.2.9"
+  }
+}
